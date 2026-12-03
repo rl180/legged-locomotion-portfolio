@@ -552,7 +552,7 @@
           <div class="stat-lbl" data-i18n="statEnvs">验证环境（实机 / MuJoCo / IsaacLab）</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">26</div>
+          <div class="stat-val">32</div>
           <div class="stat-lbl" data-i18n="statVideos">高清演示视频</div>
         </div>
         <div class="stat-card">
@@ -570,9 +570,15 @@
             <span data-i18n="realTitle">实机部署演示</span>
             <span class="badge badge-real">Real-World</span>
           </h2>
-          <p class="section-sub" data-i18n="realSub">Unitree Go2 实机搭载机载感知与计算单元，在真实物理场景中完成梅花桩穿越、楼梯攀爬与平地行走。</p>
+          <p class="section-sub" data-i18n="realSub">Unitree Go2 四足与 Unitree G1 人形在室内外真实场景中的实机运动控制演示（含视觉上楼、盲走台阶、户外奔跑、梅花桩穿越等）。</p>
         </div>
       </div>
+
+      <div class="filter-bar">
+        <div class="tabs" id="realTabs"></div>
+        <div class="terrain-pills" id="realPills"></div>
+      </div>
+
       <div class="grid-real" id="realGrid"></div>
     </section>
 
@@ -639,7 +645,8 @@
         statVideos: "高清演示视频",
         statTerrains: "高难度地形类别",
         realTitle: "实机部署演示",
-        realSub: "Unitree Go2 实机搭载机载感知与计算单元，在真实物理场景中完成梅花桩穿越、楼梯攀爬与平地行走。",
+        realSub: "Unitree Go2 四足与 Unitree G1 人形在室内外真实场景中的实机运动控制演示（悬停预览，点击全屏播放）。",
+        realSceneFilter: "按场景筛选：",
         simTitle: "跨平台仿真验证",
         simSub: "四足（Go2）与人形（G1）在 MuJoCo 与 IsaacLab 对应地形中的运动表现（鼠标悬停预览，点击全屏播放）。",
         terrainFilter: "按地形筛选：",
@@ -652,13 +659,14 @@
         navSim: "Simulation",
         kicker: "Unitree Go2 Quadruped · Unitree G1 29-DoF Humanoid",
         heroTitle: "Perceptive Legged Locomotion Portfolio",
-        heroSub: "Elevation-map-based locomotion across real-world hardware deployment (stepping stones, stairs, flat ground) and cross-simulator validation in MuJoCo and IsaacLab.",
+        heroSub: "Elevation-map-based locomotion across real-world hardware deployment (quadruped & humanoid) and cross-simulator validation in MuJoCo and IsaacLab.",
         statRobots: "Robot Platforms (Go2 / G1)",
         statEnvs: "Environments (Real / MuJoCo / IsaacLab)",
         statVideos: "HD Demo Videos",
         statTerrains: "Challenging Terrain Types",
         realTitle: "Real-World Deployment",
-        realSub: "Unitree Go2 with onboard perception and compute traversing real stepping stones, climbing stairs, and trotting on flat ground.",
+        realSub: "Unitree Go2 quadruped and Unitree G1 humanoid real-world indoor & outdoor hardware demos (hover to preview, click for fullscreen).",
+        realSceneFilter: "Filter by task:",
         simTitle: "Cross-Simulator Validation",
         simSub: "Quadruped (Go2) and humanoid (G1) locomotion across matching terrains in MuJoCo and IsaacLab (hover to preview, click for fullscreen).",
         terrainFilter: "Filter by terrain:",
@@ -669,10 +677,83 @@
 
     const REAL_VIDEOS = [
       {
+        id: "real_g1_unprotected_stairs",
+        group: "g1_real",
+        robot: "G1",
+        sim: "Real-World",
+        sceneKey: "stairs",
+        titleZh: "户外无保护上下台阶",
+        titleEn: "Outdoor Unprotected Stairs",
+        descZh: "Unitree G1 人形机器人无安全龙门架保护，自主稳定跨越户外石阶",
+        descEn: "Unitree G1 humanoid traversing outdoor stone steps without safety gantry",
+        dur: "14.9s"
+      },
+      {
+        id: "real_g1_vision_stairs_1",
+        group: "g1_real",
+        robot: "G1",
+        sim: "Real-World",
+        sceneKey: "stairs",
+        titleZh: "户外视觉感知上楼（一）",
+        titleEn: "Vision-Guided Stairs Climbing I",
+        descZh: "Unitree G1 结合机载视觉感知自主攀爬户外连续石阶",
+        descEn: "Unitree G1 ascending outdoor stone stairs with onboard vision perception",
+        dur: "19.8s"
+      },
+      {
+        id: "real_g1_vision_stairs_2",
+        group: "g1_real",
+        robot: "G1",
+        sim: "Real-World",
+        sceneKey: "stairs",
+        titleZh: "户外视觉感知上楼（二）",
+        titleEn: "Vision-Guided Stairs Climbing II",
+        descZh: "Unitree G1 结合机载视觉感知完成户外多级台阶连续登顶",
+        descEn: "Unitree G1 climbing multi-step outdoor stairs with visual terrain perception",
+        dur: "12.0s"
+      },
+      {
+        id: "real_g1_blind_stairs",
+        group: "g1_real",
+        robot: "G1",
+        sim: "Real-World",
+        sceneKey: "stairs",
+        titleZh: "户外本体盲走楼梯",
+        titleEn: "Outdoor Blind Stairs",
+        descZh: "Unitree G1 仅依靠本体感知在户外弧形多级石阶上稳定行走",
+        descEn: "Unitree G1 climbing outdoor curved stone stairs using proprioception only",
+        dur: "24.5s"
+      },
+      {
+        id: "real_g1_humanlike_run",
+        group: "g1_real",
+        robot: "G1",
+        sim: "Real-World",
+        sceneKey: "running",
+        titleZh: "户外自然类人奔跑",
+        titleEn: "Outdoor Human-Like Running",
+        descZh: "Unitree G1 在户外广场实现自然协调的类人奔跑步态",
+        descEn: "Unitree G1 demonstrating natural, coordinated human-like running outdoors",
+        dur: "14.3s"
+      },
+      {
+        id: "real_g1_highspeed_run",
+        group: "g1_real",
+        robot: "G1",
+        sim: "Real-World",
+        sceneKey: "running",
+        titleZh: "户外高速奔跑",
+        titleEn: "Outdoor High-Speed Running",
+        descZh: "Unitree G1 在户外广场完成高速动态奔跑测试",
+        descEn: "Unitree G1 performing high-speed dynamic running on an outdoor plaza",
+        dur: "13.3s"
+      },
+      {
         id: "real_go2_stepping_stones",
+        group: "go2_real",
         robot: "Go2",
         sim: "Real-World",
-        terrainKey: "stones",
+        sceneKey: "stones",
         titleZh: "实机梅花桩穿越",
         titleEn: "Real-World Stepping Stones",
         descZh: "Unitree Go2 实机自主跨越 4×2 离散梅花桩阵列",
@@ -681,9 +762,10 @@
       },
       {
         id: "real_go2_stairs",
+        group: "go2_real",
         robot: "Go2",
         sim: "Real-World",
-        terrainKey: "stairs",
+        sceneKey: "stairs",
         titleZh: "实机多级楼梯攀爬",
         titleEn: "Real-World Stairs Climbing",
         descZh: "Unitree Go2 实机连续攀爬室内多级台阶并登顶平台",
@@ -692,15 +774,29 @@
       },
       {
         id: "real_go2_flat",
+        group: "go2_real",
         robot: "Go2",
         sim: "Real-World",
-        terrainKey: "flat",
+        sceneKey: "running",
         titleZh: "实机平地稳定步态",
         titleEn: "Real-World Flat Locomotion",
         descZh: "Unitree Go2 实机平地自然对角小跑步态测试",
         descEn: "Unitree Go2 smooth diagonal trotting on flat indoor ground",
         dur: "4.3s"
       }
+    ];
+
+    const REAL_GROUPS = [
+      { key: "all", zh: "全部实机 (9)", en: "All Real-World (9)" },
+      { key: "g1_real", zh: "人形 G1 · 实机 (6)", en: "G1 · Real-World (6)" },
+      { key: "go2_real", zh: "四足 Go2 · 实机 (3)", en: "Go2 · Real-World (3)" }
+    ];
+
+    const REAL_SCENES = [
+      { key: "all", zh: "全部", en: "All" },
+      { key: "stairs", zh: "楼梯台阶", en: "Stairs" },
+      { key: "running", zh: "奔跑 / 平地", en: "Running & Flat" },
+      { key: "stones", zh: "梅花桩", en: "Stepping Stones" }
     ];
 
     const SIM_VIDEOS = [
@@ -755,6 +851,8 @@
     ];
 
     let lang = "zh";
+    let activeRealGroup = "all";
+    let activeRealScene = "all";
     let activeGroup = "all";
     let activeTerrain = "all";
     let modalList = [];
@@ -809,10 +907,36 @@
       return card;
     }
 
+    function renderRealFilters() {
+      const tabsEl = document.getElementById("realTabs");
+      tabsEl.innerHTML = "";
+      REAL_GROUPS.forEach(g => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (activeRealGroup === g.key ? " active" : "");
+        btn.textContent = lang === "zh" ? g.zh : g.en;
+        btn.onclick = () => { activeRealGroup = g.key; renderRealFilters(); renderReal(); };
+        tabsEl.appendChild(btn);
+      });
+
+      const pillsEl = document.getElementById("realPills");
+      pillsEl.innerHTML = `<span class="terrain-label">${I18N[lang].realSceneFilter}</span>`;
+      REAL_SCENES.forEach(s => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn" + (activeRealScene === s.key ? " active" : "");
+        btn.textContent = lang === "zh" ? s.zh : s.en;
+        btn.onclick = () => { activeRealScene = s.key; renderRealFilters(); renderReal(); };
+        pillsEl.appendChild(btn);
+      });
+    }
+
     function renderReal() {
       const grid = document.getElementById("realGrid");
       grid.innerHTML = "";
-      REAL_VIDEOS.forEach((item, idx) => grid.appendChild(createCard(item, REAL_VIDEOS, idx)));
+      const filtered = REAL_VIDEOS.filter(v =>
+        (activeRealGroup === "all" || v.group === activeRealGroup) &&
+        (activeRealScene === "all" || v.sceneKey === activeRealScene)
+      );
+      filtered.forEach((item, idx) => grid.appendChild(createCard(item, filtered, idx)));
     }
 
     function renderFilters() {
@@ -852,6 +976,7 @@
         const key = el.getAttribute("data-i18n");
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
       });
+      renderRealFilters();
       renderReal();
       renderFilters();
       renderSim();
